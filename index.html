@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file:; img-src 'self' data:;">
+  <title>Musik</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="titlebar-drag"></div>
+      <span class="title">Musik</span>
+      <div class="titlebar-actions">
+        <button class="btn-icon" id="btn-minimize" title="Свернуть">−</button>
+        <button class="btn-icon" id="btn-close" title="Закрыть">×</button>
+      </div>
+    </header>
+
+    <div class="player-bar">
+      <div class="player-bar-row">
+      <div class="player-bar-left">
+        <div class="player-mini-cover" id="player-mini-cover">
+          <img class="player-mini-img" id="player-mini-img" alt="" hidden>
+          <span class="player-mini-placeholder" id="player-mini-placeholder">?</span>
+        </div>
+        <div class="player-now-info">
+          <span class="player-now-title" id="player-now-title">—</span>
+          <span class="player-now-meta" id="player-now-meta">Выберите папку с музыкой</span>
+        </div>
+      </div>
+      <div class="player-bar-center">
+        <button class="btn-player" id="btn-shuffle" title="Перемешать">🔀</button>
+        <button class="btn-player" id="btn-prev" title="Предыдущий">⏮</button>
+        <button class="btn-player btn-play" id="btn-play" title="Старт / Пауза">▶</button>
+        <button class="btn-player" id="btn-next" title="Следующий">⏭</button>
+        <button class="btn-player" id="btn-repeat" title="Повтор">🔁</button>
+      </div>
+      <div class="player-bar-right">
+        <span class="player-volume-icon">🔊</span>
+        <input type="range" class="player-volume" id="volume" min="0" max="100" value="100" title="Громкость">
+      </div>
+      </div>
+      <div class="player-bar-progress">
+        <span class="time" id="time-current">0:00</span>
+        <input type="range" class="progress" id="progress" min="0" max="100" value="0">
+        <span class="time" id="time-total">0:00</span>
+      </div>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar">
+        <button class="btn-folder" id="btn-folder">
+          <span class="sidebar-icon">📁</span>
+          <span id="folder-label">Добавить папку</span>
+        </button>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Медиатека</div>
+          <nav class="sidebar-nav">
+            <button class="sidebar-item active" data-view="tracks">
+              <span class="sidebar-icon">🎵</span>
+              <span>Трэки</span>
+            </button>
+            <button class="sidebar-item" data-view="artist">
+              <span class="sidebar-icon">🎤</span>
+              <span>Артисты</span>
+            </button>
+            <button class="sidebar-item" data-view="album">
+              <span class="sidebar-icon">💿</span>
+              <span>Альбомы</span>
+            </button>
+          </nav>
+        </div>
+        <div class="sidebar-footer">
+          <div class="sidebar-stats">
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Треков:</span>
+              <span class="sidebar-stat-value" id="sidebar-tracks-count">—</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="sidebar-stat-label">Размер:</span>
+              <span class="sidebar-stat-value" id="sidebar-size">—</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content-area">
+        <div class="view view-tracks" id="view-tracks">
+          <div class="section-header-row">
+            <div style="display: flex; align-items: baseline; gap: 12px;">
+              <h2 class="section-header" id="tracks-header">Трэки</h2>
+              <button class="btn-back-all" id="btn-back-all" hidden style="font-size: 14px; color: var(--text-dim); background: transparent; border: none; cursor: pointer; padding: 4px 8px; border-radius: 4px;">← Все треки</button>
+            </div>
+            <span class="section-header-count" id="tracks-count"></span>
+          </div>
+          <div class="playlist-wrap" id="playlist-wrap">
+            <ul class="playlist" id="playlist"></ul>
+          </div>
+        </div>
+        <div class="view view-artist" id="view-artist" hidden>
+          <div class="section-header">Артисты</div>
+          <input type="text" class="view-search" id="artist-search" placeholder="Поиск по артистам и трекам..." autocomplete="off">
+          <p class="view-hint" id="artist-list-hint">Выберите папку с музыкой</p>
+          <div class="artist-list-wrap">
+            <ul class="artist-list" id="artist-list"></ul>
+          </div>
+        </div>
+        <div class="view view-album" id="view-album" hidden>
+          <div class="section-header">Альбомы</div>
+          <input type="text" class="view-search" id="album-search" placeholder="Поиск по альбомам, артистам и трекам..." autocomplete="off">
+          <p class="view-hint" id="album-list-hint">Выберите папку с музыкой</p>
+          <div class="album-list-wrap">
+            <ul class="album-list" id="album-list"></ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="renderer.js"></script>
+</body>
+</html>

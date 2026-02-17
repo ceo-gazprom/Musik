@@ -1,0 +1,19 @@
+{
+  "name": "Musik",
+  "version": "0.0.1",
+  "description": "Аудиоплеер",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging"
+  },
+  "keywords": ["electron", "audio", "player"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "music-metadata": "^9.0.1"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}
